@@ -1,0 +1,11 @@
+{
+  "buildCommand": "vite build",
+  "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://BACKEND_HOST_PLACEHOLDER/api/:path*" },
+    { "source": "/media/:path*", "destination": "https://BACKEND_HOST_PLACEHOLDER/media/:path*" },
+    { "source": "/sw.js", "destination": "https://BACKEND_HOST_PLACEHOLDER/sw.js" },
+    { "source": "/manifest.webmanifest", "destination": "https://BACKEND_HOST_PLACEHOLDER/manifest.webmanifest" },
+    { "source": "/((?!assets/|icon-|apple-touch-icon|favicon|og-card).*)", "destination": "/index.html" }
+  ]
+}

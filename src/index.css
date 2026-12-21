@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-lux-bg: #0a0a0a;
+  --color-lux-surface: #121212;
+  --color-lux-elevated: #181818;
+  --color-lux-gold: #d4af37;
+  --color-lux-champagne: #f5d76e;
+  --color-lux-yellow: #facc15;
+  --color-lux-line: #2a2a2a;
+  --color-lux-muted: #a3a3a3;
+}
+
+:root {
+  --lux-bg: #0a0a0a;
+  --lux-surface: #121212;
+  --lux-elevated: #181818;
+  --lux-gold: #d4af37;
+  --lux-champagne: #f5d76e;
+  --lux-yellow: #facc15;
+  --lux-yellow-hover: #fde047;
+  --lux-ink: #ffffff;
+  --lux-muted: #a3a3a3;
+  --lux-line: #2a2a2a;
+  --lux-gold-line: rgba(212, 175, 55, 0.25);
+  --lux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--lux-bg);
+    color: var(--lux-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    min-height: 100vh;
+    margin: 0;
+    background-color: var(--lux-bg);
+    color: var(--lux-ink);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.025em;
+  }
+
+  input,
+  select,
+  textarea {
+    color-scheme: dark;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--lux-yellow);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle gold hairline divider */
+.lux-gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+}
+
+/* Crisp directional link underline in gold */
+.bd-link-underline {
+  position: relative;
+}
+
+.bd-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--lux-gold);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.25s var(--lux-ease);
+}
+
+.bd-link-underline:hover::after,
+.bd-link-underline[data-active="true"]::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Minimal obsidian & gold scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
+
+/* Compositor-only entrance & cross-fade animations */
+@keyframes bdFadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bdTabCrossFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: bdFadeSlideUp 0.45s var(--lux-ease) both;
+}
+
+.animate-tab-panel {
+  animation: bdTabCrossFade 0.32s var(--lux-ease) both;
+}
+
+/* Smooth CSS grid FAQ accordion reveal */
+.bd-accordion-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s var(--lux-ease);
+}
+
+.bd-accordion-content[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.bd-accordion-inner {
+  overflow: hidden;
+}
+
+/* Respect Admin animations toggle site-wide */
+[data-animations="off"] *,
+[data-animations="off"] *::before,
+[data-animations="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Clean print formatting for invoices, briefs, and saved documents */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
+
+/* Stage 1: touch targets on coarse pointers, safe-area inset for the sticky header */
+@media (pointer: coarse) {
+  header button,
+  header a,
+  footer button,
+  footer a {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+header[class*="sticky"] {
+  padding-top: env(safe-area-inset-top, 0px);
+}

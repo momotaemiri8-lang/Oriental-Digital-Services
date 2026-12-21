@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-server/
+.env
+.env.local
+data/uploads/
+data/media/
+data/backups/
+*.log

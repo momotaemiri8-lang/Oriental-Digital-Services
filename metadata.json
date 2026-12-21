@@ -1,0 +1,6 @@
+{
+  "name": "Oriental Digital Services",
+  "description": "Free temporary disposable email inbox and virtual SMS phone number viewer with automatic OTP code extraction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
